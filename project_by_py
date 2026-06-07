@@ -1,0 +1,81 @@
+"""this made for gym """
+class userprofile :
+    def __init__ (self,first_name,last_name,membership,status = "inactive") :
+        """this take the input and convert to one
+        and it return to the varible with four bramter
+        """
+        self.first_name = first_name
+        self.last_name = last_name
+        self.membership = membership
+        self.status = status
+    def display(self) :
+        """this for display msg"""
+        print(f"\nFirst Name: {self.first_name}")
+        print(f"last Name: {self.last_name}")
+        print(f"membership ID: {self.membership}")
+        print(f"membership Status: {self.status}")
+        print("_______________________\n")
+def display_all():
+    """this show all list"""
+    for i in range(len(list)):
+        list2.append(list[i].split(", "))
+        self = userprofile(list2[i][0],list2[i][1],list2[i][2],list2[i][3])
+        self.display()
+    list2.clear()
+def search(name) :
+    """this use for search"""
+    number_list = len(list)
+    for i in range(number_list) :
+        list2.append(list[i].split(", "))
+        self = userprofile(list2[i][0],list2[i][1],list2[i][2],list2[i][3])
+        if name == self.first_name :
+            self.display()
+        elif name == self.membership:
+            self.display()
+        elif name == self.status :
+            self.display()
+        else:
+            print("sorry that not understod!")
+    list2.clear()
+        
+guess = ""
+list = []
+list2 = []
+loop = True
+while loop :
+    print("\nWelcome to Gym Membership Management\n\nChoose an Action:\n1. Add new member\n2. Display all members\n3. search for a member\n4. Exit\n")
+    guess = input("Enter your choice: ").strip()
+    if guess == "1":
+        first_name = input("Enter first name: ").lower().strip()
+        last_name = input("Enter last name: ").lower().strip()
+        membership = input("Enter membership ID: ").lower().strip()
+        status = input("Enter membership Status: ").lower().strip()
+        if  status == "active" or status[0] == "a"  :
+          status = "active"
+        else:
+           status = "inactive"
+        user = userprofile(first_name,last_name,membership,status)
+        list.append(user.first_name + ", "+ user.last_name + ", "+ user.membership+", "+ user.status)
+    elif guess == "2" :
+        display_all()
+    elif guess == "3" :
+        print("\n\nSearch by:\n\n1.Membership ID\n2.First name\n3.Membership status\n\n")
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            choice = input("Enter the Membership ID to search: ").lower().strip()
+            search(choice)
+        elif choice == "2":
+            choice = input("Enter the First name to search: ").lower().strip()
+            search(choice)
+        elif choice == "3":
+            choice = input("Enter the Membership status to search: ").lower().strip()
+            search(choice)
+        else:
+            print("Invalid choice! Please try again.")
+        continue
+    elif guess == "4" :
+        break
+    else:
+        print("Invalid choice! Please try again.")
+    continue 
+    
